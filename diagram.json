@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Nguyenvinhphuc",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-dht22", "id": "dht", "top": -150, "left": 150 },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -150, "left": -100 },
+    { "type": "wokwi-led", "id": "led", "color": "red", "top": 170, "left": -50 },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 170, "left": 50 },
+    { "type": "board-ssd1306", "id": "oled", "top": -160, "left": 20 }
+  ],
+  "connections": [
+    [ "esp:GND.1", "dht:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:D4", "dht:SDA", "green", [ "v0" ] ],
+
+    [ "esp:GND.1", "pir:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "pir:VCC", "red", [ "v0" ] ],
+    [ "esp:D13", "pir:OUT", "orange", [ "v0" ] ],
+
+    [ "esp:GND.1", "led:C", "black", [ "v0" ] ],
+    [ "esp:D12", "led:A", "red", [ "v0" ] ],
+
+    [ "esp:GND.1", "bz:1", "black", [ "v0" ] ],
+    [ "esp:D14", "bz:2", "blue", [ "v0" ] ],
+
+    [ "esp:GND.1", "oled:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "oled:VCC", "red", [ "v0" ] ],
+    [ "esp:D22", "oled:SCL", "yellow", [ "v0" ] ],
+    [ "esp:D21", "oled:SDA", "blue", [ "v0" ] ]
+  ]
+}
